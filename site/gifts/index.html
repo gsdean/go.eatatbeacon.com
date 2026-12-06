@@ -224,12 +224,18 @@
 
       var BASE_URL = "https://app.squareup.com/gift/MLBB6KRMPET7Y/order";
       var PROMO_PREFIX = "2026XMAS5OFFMIN50";
+      var ALLOWED_CODES = {
+        "2026XMAS5OFFMIN50B": true,
+        "2026XMAS5OFFMIN50C": true,
+        "2026XMAS5OFFMIN50W": true
+      };
       var AREAS = { B: "B", C: "C", W: "W" };
       var PIXEL_NAV_DELAY_MS = 300;
 
       var params = new URLSearchParams(window.location.search);
+      var promoCode = (params.get("promo_code") || "").trim().toUpperCase();
       var areaKey = (params.get("a") || "").trim().toUpperCase();
-      var area = AREAS[areaKey] || "";
+      var area = "";
 
       var utm = {};
       params.forEach(function (value, key) {
@@ -238,7 +244,15 @@
       var utmJson = JSON.stringify(utm);
 
       var href = BASE_URL;
-      if (area) href = BASE_URL + "?promo_code=" + PROMO_PREFIX + area;
+      if (promoCode) {
+        if (ALLOWED_CODES[promoCode]) {
+          href = BASE_URL + "?promo_code=" + promoCode;
+          area = promoCode.slice(-1);
+        }
+      } else {
+        area = AREAS[areaKey] || "";
+        if (area) href = BASE_URL + "?promo_code=" + PROMO_PREFIX + area;
+      }
 
       var cta = document.querySelector(".cta");
       if (cta) {
