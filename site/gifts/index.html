@@ -30,7 +30,7 @@
   <meta name="twitter:image:alt" content="Pizza from The Beacon. Holiday gift cards: $5 off gift cards of $50 or more." />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/merriweather.woff2" crossorigin />
-  <link rel="preload" as="image" type="image/webp" href="assets/hero-810.webp" imagesrcset="assets/hero-540.webp 540w, assets/hero-810.webp 810w, assets/hero-1080.webp 1080w" imagesizes="(min-width: 900px) 52vw, 100vw" />
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-810.webp" imagesrcset="assets/hero-540.webp 540w, assets/hero-810.webp 810w, assets/hero-1080.webp 1080w" imagesizes="(min-width: 900px) 720px, 100vw" />
   <style>
     @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/merriweather.woff2") format("woff2"); }
     @font-face { font-family: "Merriweather"; font-style: italic; font-weight: 300 900; font-display: swap; src: url("assets/fonts/merriweather-italic.woff2") format("woff2"); }
@@ -144,40 +144,51 @@
     .footer .name { font-weight: 700; color: var(--cream); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.72rem; }
 
     @media (min-width: 900px) {
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(20px, 3.5vh, 48px) clamp(20px, 3vw, 56px);
+      }
       .page {
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        min-height: 100vh;
-        min-height: 100dvh;
+        grid-template-columns: auto minmax(0, 28rem);
+        column-gap: clamp(28px, 5vw, 80px);
+        align-items: center;
+        width: min(1280px, 100%);
+        justify-content: center;
       }
       .visual {
-        position: relative;
-        background: #000;
-        min-height: 100vh;
-        min-height: 100dvh;
+        width: min(720px, calc((100dvh - 4rem) * 0.8), 46vw);
+        background: transparent;
       }
       .visual picture,
       .visual img {
-        position: absolute;
-        inset: 0;
+        position: static;
+        inset: auto;
         width: 100%;
-        height: 100%;
-        max-width: none;
-        object-fit: cover;
+        height: auto;
+        max-width: 100%;
+        object-fit: contain;
         object-position: center center;
+        aspect-ratio: 1080 / 1350;
+        box-shadow: 0 0 0 1px rgba(244, 238, 230, 0.08);
       }
       .panel {
-        padding: 56px 64px 48px;
+        padding: 4px 0;
         justify-content: center;
-        min-height: 100vh;
-        min-height: 100dvh;
+        min-height: 0;
+        max-width: 28rem;
       }
-      .brand { margin-bottom: 40px; }
+      .brand { margin-bottom: 32px; }
       .brand img { height: 44px; }
-      h1 { font-size: 3rem; margin-bottom: 20px; }
-      .lead { font-size: 1.12rem; margin-bottom: 36px; }
+      h1 { font-size: clamp(2.05rem, 0.55vw + 1.7rem, 2.65rem); margin-bottom: 18px; }
+      .lead { font-size: 1.12rem; margin-bottom: 32px; }
       .cta { width: auto; align-self: flex-start; padding: 18px 40px; min-width: 240px; }
       .note { text-align: left; }
+      .footer { margin-top: 32px; }
     }
   </style>
 </head>
@@ -188,11 +199,11 @@
         <source
           type="image/webp"
           srcset="assets/hero-540.webp 540w, assets/hero-810.webp 810w, assets/hero-1080.webp 1080w"
-          sizes="(min-width: 900px) 52vw, 100vw" />
+          sizes="(min-width: 900px) 720px, 100vw" />
         <img
           src="assets/hero-1080.jpg"
           srcset="assets/hero-540.jpg 540w, assets/hero-810.jpg 810w, assets/hero-1080.jpg 1080w"
-          sizes="(min-width: 900px) 52vw, 100vw"
+          sizes="(min-width: 900px) 720px, 100vw"
           width="1080"
           height="1350"
           alt="Pizza from The Beacon. Holiday gift cards: $5 off gift cards of $50 or more."
