@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Holiday Gift Cards — The Beacon</title>
+  <meta name="description" content="Get $5 off any gift card of $50 or more, through December 25th. eGift cards from The Beacon in Raymond, Maine, delivered by email." />
+  <meta name="theme-color" content="#161513" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://go.eatatbeacon.com/gifts/" />
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Beacon" />
+  <meta property="og:title" content="Holiday Gift Cards — The Beacon" />
+  <meta property="og:description" content="Get $5 off any gift card of $50 or more, through December 25th. eGift cards from The Beacon in Raymond, Maine, delivered by email." />
+  <meta property="og:url" content="https://go.eatatbeacon.com/gifts/" />
+  <meta property="og:image" content="https://go.eatatbeacon.com/gifts/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1350" />
+  <meta property="og:image:alt" content="Pizza from The Beacon. Holiday gift cards: $5 off gift cards of $50 or more." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Holiday Gift Cards — The Beacon" />
+  <meta name="twitter:description" content="Get $5 off any gift card of $50 or more, through December 25th. eGift cards from The Beacon in Raymond, Maine, delivered by email." />
+  <meta name="twitter:image" content="https://go.eatatbeacon.com/gifts/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Pizza from The Beacon. Holiday gift cards: $5 off gift cards of $50 or more." />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/merriweather.woff2" crossorigin />
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-810.webp" imagesrcset="assets/hero-540.webp 540w, assets/hero-810.webp 810w, assets/hero-1080.webp 1080w" imagesizes="(min-width: 900px) 52vw, 100vw" />
+  <style>
+    @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/merriweather.woff2") format("woff2"); }
+    @font-face { font-family: "Merriweather"; font-style: italic; font-weight: 300 900; font-display: swap; src: url("assets/fonts/merriweather-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/montserrat.woff2") format("woff2"); }
+
+    :root {
+      --ink: #1c1b1a;
+      --panel: #161513;
+      --cream: #f4eee6;
+      --cream-dim: #d9d0c4;
+      --gold: #d4b15c;
+      --gold-deep: #c4a047;
+      --rule: rgba(212, 177, 92, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--panel); color: var(--cream); }
+    html { color-scheme: dark; }
+    body {
+      font-family: Montserrat, ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .visual picture { display: block; width: 100%; }
+    .visual img {
+      width: 100%;
+      height: auto;
+    }
+
+    .panel {
+      padding: 28px 22px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+    }
+    .brand img { height: 36px; width: auto; }
+    .place {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+    h1 {
+      font-family: Merriweather, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.7rem, 7vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--cream-dim);
+      line-height: 1.55;
+      margin-bottom: 28px;
+      max-width: 28em;
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      min-height: 56px;
+      min-width: 48px;
+      padding: 16px 24px;
+      border-radius: 2px;
+      width: 100%;
+      touch-action: manipulation;
+    }
+    .cta:hover { background: #e0c36e; }
+    .cta:focus-visible,
+    .footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      text-align: center;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--cream-dim);
+    }
+    .footer a { color: var(--cream); text-decoration: underline; text-underline-offset: 2px; }
+    .footer .name { font-weight: 700; color: var(--cream); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.72rem; }
+
+    @media (min-width: 900px) {
+      .page {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .visual {
+        position: relative;
+        background: #000;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .visual picture,
+      .visual img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center center;
+      }
+      .panel {
+        padding: 56px 64px 48px;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .brand { margin-bottom: 40px; }
+      .brand img { height: 44px; }
+      h1 { font-size: 3rem; margin-bottom: 20px; }
+      .lead { font-size: 1.12rem; margin-bottom: 36px; }
+      .cta { width: auto; align-self: flex-start; padding: 18px 40px; min-width: 240px; }
+      .note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="visual">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="assets/hero-540.webp 540w, assets/hero-810.webp 810w, assets/hero-1080.webp 1080w"
+          sizes="(min-width: 900px) 52vw, 100vw" />
+        <img
+          src="assets/hero-1080.jpg"
+          srcset="assets/hero-540.jpg 540w, assets/hero-810.jpg 810w, assets/hero-1080.jpg 1080w"
+          sizes="(min-width: 900px) 52vw, 100vw"
+          width="1080"
+          height="1350"
+          alt="Pizza from The Beacon. Holiday gift cards: $5 off gift cards of $50 or more."
+          decoding="async"
+          fetchpriority="high" />
+      </picture>
+    </div>
+    <div class="panel">
+      <div class="brand">
+        <img src="assets/logo-white.png" width="328" height="112" alt="The Beacon Pizza" />
+        <p class="place">Raymond, Maine</p>
+      </div>
+      <h1>Give the gift of Beacon this holiday.</h1>
+      <p class="lead">Get $5 off any gift card of $50 or more, through December 25th.</p>
+      <a class="cta" href="https://app.squareup.com/gift/MLBB6KRMPET7Y/order">Shop Now</a>
+      <p class="note">eGift cards are delivered by email.</p>
+      <footer class="footer">
+        <p class="name">The Beacon</p>
+        <p>1233 Roosevelt Trail, Raymond, ME 04071</p>
+        <p><a href="tel:+12076556432">(207) 655-6432</a> · <a href="https://www.instagram.com/thebeaconpizza/">Instagram @thebeaconpizza</a></p>
+        <p><a href="https://eatatbeacon.com">eatatbeacon.com</a></p>
+      </footer>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Beacon Pizza Meta Dataset / Pixel ID
+      var PIXEL_ID = "3007658192914696";
+
+      var BASE_URL = "https://app.squareup.com/gift/MLBB6KRMPET7Y/order";
+      var PROMO_PREFIX = "2026XMAS5OFFMIN50";
+      var AREAS = { B: "B", C: "C", W: "W" };
+      var PIXEL_NAV_DELAY_MS = 300;
+
+      var params = new URLSearchParams(window.location.search);
+      var areaKey = (params.get("a") || "").trim().toUpperCase();
+      var area = AREAS[areaKey] || "";
+
+      var utm = {};
+      params.forEach(function (value, key) {
+        if (key.toLowerCase().indexOf("utm_") === 0) utm[key] = value;
+      });
+      var utmJson = JSON.stringify(utm);
+
+      var href = BASE_URL;
+      if (area) href = BASE_URL + "?promo_code=" + PROMO_PREFIX + area;
+
+      var cta = document.querySelector(".cta");
+      if (cta) {
+        cta.setAttribute("href", href);
+        cta.setAttribute("data-area", area);
+        cta.setAttribute("data-utm", utmJson);
+        if (Object.keys(utm).length) {
+          console.info("utm params (not sent to Square)", utm);
+        }
+      }
+
+      if (PIXEL_ID) {
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = !0;
+          n.version = "2.0";
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", PIXEL_ID);
+        fbq("track", "PageView");
+      }
+
+      if (cta) {
+        cta.addEventListener("click", function (e) {
+          if (e.defaultPrevented) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+          if (!PIXEL_ID || typeof fbq !== "function") return;
+
+          e.preventDefault();
+          var dest = cta.href;
+          var went = false;
+          function go() {
+            if (went) return;
+            went = true;
+            window.location.href = dest;
+          }
+          fbq("track", "InitiateCheckout", {
+            content_name: "Gift card",
+            area: area
+          });
+          setTimeout(go, PIXEL_NAV_DELAY_MS);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
