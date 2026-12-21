@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home of the $10 Lunch — The Beacon</title>
+  <meta name="description" content="A different $10 lunch combo every day, Wednesday–Sunday, 11 AM–2 PM at The Beacon in Raymond, Maine. Order online or call (207) 655-6432." />
+  <meta name="theme-color" content="#161513" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://go.eatatbeacon.com/lunch/" />
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Beacon" />
+  <meta property="og:title" content="Home of the $10 Lunch — The Beacon" />
+  <meta property="og:description" content="A different $10 lunch combo every day, Wednesday–Sunday, 11 AM–2 PM in Raymond, Maine." />
+  <meta property="og:url" content="https://go.eatatbeacon.com/lunch/" />
+  <meta property="og:image" content="https://go.eatatbeacon.com/lunch/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two pizza slices, fries and a soda from The Beacon. Home of the $10 Lunch, Wednesday–Sunday, 11 AM–2 PM." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Home of the $10 Lunch — The Beacon" />
+  <meta name="twitter:description" content="A different $10 lunch combo every day, Wednesday–Sunday, 11 AM–2 PM in Raymond, Maine." />
+  <meta name="twitter:image" content="https://go.eatatbeacon.com/lunch/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Two pizza slices, fries and a soda from The Beacon. Home of the $10 Lunch, Wednesday–Sunday, 11 AM–2 PM." />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/merriweather.woff2" crossorigin />
+  <style>
+    @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("assets/fonts/merriweather.woff2") format("woff2"); }
+    @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/montserrat.woff2") format("woff2"); }
+
+    :root {
+      --ink: #1c1b1a;
+      --panel: #161513;
+      --card: #1f1d1a;
+      --cream: #f4eee6;
+      --cream-dim: #d9d0c4;
+      --gold: #d4b15c;
+      --gold-deep: #c4a047;
+      --rule: rgba(212, 177, 92, 0.35);
+      --hair: rgba(244, 238, 230, 0.1);
+      --live: #7fc98a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--panel); color: var(--cream); }
+    html { color-scheme: dark; }
+    body {
+      font-family: Montserrat, ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+    img { max-width: 100%; display: block; }
+    picture { display: block; }
+    a { color: inherit; }
+    ul { list-style: none; }
+
+    .page { width: min(1160px, 100%); margin: 0 auto; padding: 22px 20px 40px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand img { height: 36px; width: auto; }
+    .eyebrow, .place {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    .intro { margin-bottom: 18px; }
+    h1 {
+      font-family: Merriweather, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      margin-bottom: 10px;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .hours {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cream-dim);
+    }
+
+    .spotlight {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .spotlight .photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .spot-body { padding: 18px 18px 20px; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+    .status[data-state="live"] { color: var(--live); }
+    .status[data-state="live"]::before { box-shadow: 0 0 0 4px rgba(127, 201, 138, 0.2); }
+    .spot-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-family: Merriweather, Georgia, serif;
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    .price {
+      font-family: Merriweather, Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      line-height: 1;
+      flex: none;
+    }
+    .when { font-size: 0.95rem; font-weight: 600; color: var(--cream); margin-bottom: 14px; }
+    .items { margin-bottom: 18px; }
+    .items li {
+      position: relative;
+      padding: 7px 0 7px 18px;
+      border-top: 1px solid var(--hair);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--cream-dim);
+    }
+    .items li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      min-height: 56px;
+      min-width: 48px;
+      padding: 16px 24px;
+      border-radius: 2px;
+      width: 100%;
+      touch-action: manipulation;
+    }
+    .cta:hover { background: #e0c36e; }
+    .secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-ghost {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-ghost svg { width: 16px; height: 16px; flex: none; }
+    .cta:focus-visible,
+    .btn-ghost:focus-visible,
+    .footer a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .lineup { margin-top: 44px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-head h2 { font-size: 1.35rem; }
+    .section-head p { font-size: 0.78rem; font-weight: 600; color: var(--cream-dim); letter-spacing: 0.04em; }
+    .days { display: grid; gap: 12px; }
+    .day {
+      position: relative;
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 10px;
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 4px;
+    }
+    .day img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
+    .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .day h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .day .price { font-size: 1.15rem; }
+    .day p { font-size: 0.86rem; color: var(--cream-dim); line-height: 1.45; }
+    .badge {
+      display: none;
+      align-self: flex-start;
+      margin-bottom: 6px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .day.is-active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .day.is-active .badge { display: inline-block; }
+    .day.is-active[data-state="live"] .badge { background: var(--live); }
+    .day-text { display: flex; flex-direction: column; min-width: 0; }
+
+    .closing {
+      margin-top: 36px;
+      text-align: center;
+    }
+    .closing p { font-size: 0.9rem; color: var(--cream-dim); margin-bottom: 16px; }
+    .closing strong { color: var(--cream); font-weight: 600; }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--cream-dim);
+    }
+    .footer a { color: var(--cream); text-decoration: underline; text-underline-offset: 2px; }
+    .footer .name { font-weight: 700; color: var(--cream); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.72rem; }
+
+    @media (min-width: 640px) {
+      .days { grid-template-columns: 1fr 1fr; }
+      .closing .cta { width: auto; display: inline-flex; min-width: 280px; padding: 18px 40px; }
+    }
+
+    @media (min-width: 900px) {
+      .page { padding: 36px 40px 56px; }
+      .brand { margin-bottom: 36px; }
+      .brand img { height: 44px; }
+      .intro { margin-bottom: 28px; }
+      h1 { font-size: 3rem; }
+      .hours { font-size: 1rem; }
+      .spotlight {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: center;
+      }
+      .spotlight .photo img { aspect-ratio: 1 / 1; }
+      .spot-body { padding: 36px 44px; }
+      .btn-ghost { font-size: 0.84rem; letter-spacing: 0.04em; }
+      h2 { font-size: 2rem; }
+      .price { font-size: 2.4rem; }
+      .when { font-size: 1.05rem; margin-bottom: 18px; }
+      .items { margin-bottom: 26px; }
+      .items li { font-size: 1.05rem; padding: 9px 0 9px 20px; }
+      .lineup { margin-top: 60px; }
+      .section-head h2 { font-size: 1.6rem; }
+      .section-head p { font-size: 0.86rem; }
+      .days { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+      .day { grid-template-columns: 1fr; align-content: start; padding: 0 0 16px; overflow: hidden; gap: 14px; }
+      .day img { border-radius: 0; }
+      .day-text { padding: 0 14px; }
+      .badge { position: absolute; top: 10px; left: 10px; margin: 0; }
+      .footer { flex-direction: row; flex-wrap: wrap; column-gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="brand">
+      <img src="assets/logo-white.png" width="328" height="112" alt="The Beacon Pizza" />
+      <p class="place">Raymond, Maine</p>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>Home of the <em>$10 Lunch</em></h1>
+        <p class="hours">Wednesday–Sunday · 11 AM–2 PM · A new combo every day</p>
+      </div>
+
+      <section class="spotlight" aria-live="polite" aria-labelledby="spot-day">
+        <picture class="photo">
+          <source
+            id="spot-webp"
+            type="image/webp"
+            srcset="assets/wednesday-480.webp 480w, assets/wednesday-800.webp 800w, assets/wednesday-1200.webp 1200w"
+            sizes="(min-width: 900px) 560px, 100vw" />
+          <img
+            id="spot-img"
+            src="assets/wednesday-800.jpg"
+            srcset="assets/wednesday-480.jpg 480w, assets/wednesday-800.jpg 800w, assets/wednesday-1200.jpg 1200w"
+            sizes="(min-width: 900px) 560px, 100vw"
+            width="1200"
+            height="1200"
+            alt="Wednesday $10 lunch: large ham Italian, small plain chips and a canned soda"
+            decoding="async"
+            fetchpriority="high" />
+        </picture>
+        <div class="spot-body">
+          <p class="status" id="spot-status" data-state="next">Wednesday–Sunday · 11 AM–2 PM</p>
+          <div class="spot-title">
+            <h2 id="spot-day">Wednesday's $10 Lunch</h2>
+            <span class="price">$10</span>
+          </div>
+          <p class="when" id="spot-when">Every Wednesday, 11 AM–2 PM</p>
+          <ul class="items" id="spot-items">
+            <li>Large Ham Italian</li>
+            <li>Small plain chips</li>
+            <li>Bottled water or canned soda</li>
+          </ul>
+          <a class="cta js-order" href="https://cash.app/order/$eatatbeacon">Order Online — $10</a>
+          <div class="secondary">
+            <a class="btn-ghost js-call" href="tel:+12076556432">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              Call (207) 655-6432
+            </a>
+            <a class="btn-ghost js-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1233+Roosevelt+Trail%2C+Raymond%2C+ME+04071">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Directions
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lineup" aria-labelledby="lineup-title">
+        <div class="section-head">
+          <h2 id="lineup-title">The weekly lineup</h2>
+          <p>11 AM–2 PM · Closed Mon &amp; Tue</p>
+        </div>
+        <ul class="days">
+          <li class="day" data-day="wednesday">
+            <picture>
+              <source type="image/webp" srcset="assets/wednesday-480.webp 480w, assets/wednesday-800.webp 800w" sizes="(min-width: 900px) 210px, 104px" />
+              <img src="assets/wednesday-480.jpg" srcset="assets/wednesday-480.jpg 480w, assets/wednesday-800.jpg 800w" sizes="(min-width: 900px) 210px, 104px" width="480" height="480" alt="Large ham Italian, small plain chips and a canned soda" loading="lazy" decoding="async" />
+            </picture>
+            <div class="day-text">
+              <span class="badge"></span>
+              <div class="day-head"><h3>Wednesday</h3><span class="price">$10</span></div>
+              <p>Large Ham Italian, small plain chips &amp; bottled water or canned soda</p>
+            </div>
+          </li>
+          <li class="day" data-day="thursday">
+            <picture>
+              <source type="image/webp" srcset="assets/thursday-480.webp 480w, assets/thursday-800.webp 800w" sizes="(min-width: 900px) 210px, 104px" />
+              <img src="assets/thursday-480.jpg" srcset="assets/thursday-480.jpg 480w, assets/thursday-800.jpg 800w" sizes="(min-width: 900px) 210px, 104px" width="480" height="480" alt="Two cheese pizza slices, small fry and a canned soda" loading="lazy" decoding="async" />
+            </picture>
+            <div class="day-text">
+              <span class="badge"></span>
+              <div class="day-head"><h3>Thursday</h3><span class="price">$10</span></div>
+              <p>2 pizza slices, small fry &amp; bottled water or canned soda</p>
+            </div>
+          </li>
+          <li class="day" data-day="friday">
+            <picture>
+              <source type="image/webp" srcset="assets/friday-480.webp 480w, assets/friday-800.webp 800w" sizes="(min-width: 900px) 210px, 104px" />
+              <img src="assets/friday-480.jpg" srcset="assets/friday-480.jpg 480w, assets/friday-800.jpg 800w" sizes="(min-width: 900px) 210px, 104px" width="480" height="480" alt="Pizza slice, small chicken nuggets, small fry and a canned soda" loading="lazy" decoding="async" />
+            </picture>
+            <div class="day-text">
+              <span class="badge"></span>
+              <div class="day-head"><h3>Friday</h3><span class="price">$10</span></div>
+              <p>1 pizza slice, small chicken nuggets, small fry &amp; bottled water or canned soda</p>
+            </div>
+          </li>
+          <li class="day" data-day="saturday">
+            <picture>
+              <source type="image/webp" srcset="assets/saturday-480.webp 480w, assets/saturday-800.webp 800w" sizes="(min-width: 900px) 210px, 104px" />
+              <img src="assets/saturday-480.jpg" srcset="assets/saturday-480.jpg 480w, assets/saturday-800.jpg 800w" sizes="(min-width: 900px) 210px, 104px" width="480" height="480" alt="Small one-topping pizza, small plain chips and a canned soda" loading="lazy" decoding="async" />
+            </picture>
+            <div class="day-text">
+              <span class="badge"></span>
+              <div class="day-head"><h3>Saturday</h3><span class="price">$10</span></div>
+              <p>Small (10") 1-topping pizza, small plain chips &amp; bottled water or canned soda</p>
+            </div>
+          </li>
+          <li class="day" data-day="sunday">
+            <picture>
+              <source type="image/webp" srcset="assets/sunday-480.webp 480w, assets/sunday-800.webp 800w" sizes="(min-width: 900px) 210px, 104px" />
+              <img src="assets/sunday-480.jpg" srcset="assets/sunday-480.jpg 480w, assets/sunday-800.jpg 800w" sizes="(min-width: 900px) 210px, 104px" width="480" height="480" alt="Medium one-topping pepperoni pizza and two canned sodas" loading="lazy" decoding="async" />
+            </picture>
+            <div class="day-text">
+              <span class="badge"></span>
+              <div class="day-head"><h3>Sunday</h3><span class="price">$10</span></div>
+              <p>Medium (12") 1-topping pizza &amp; 2 drinks (bottled water or canned soda)</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="closing">
+        <p><strong>$10 Lunch runs 11 AM–2 PM, Wednesday through Sunday.</strong><br />Order ahead online or call to have it ready when you arrive.</p>
+        <a class="cta js-order" href="https://cash.app/order/$eatatbeacon">Order Online — $10</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="name">The Beacon</p>
+      <p><a class="js-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1233+Roosevelt+Trail%2C+Raymond%2C+ME+04071">1233 Roosevelt Trail, Raymond, ME 04071</a></p>
+      <p><a class="js-call" href="tel:+12076556432">(207) 655-6432</a> · <a href="https://www.instagram.com/thebeaconpizza/">Instagram @thebeaconpizza</a></p>
+      <p><a href="https://eatatbeacon.com">eatatbeacon.com</a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      // Beacon Pizza Meta Dataset / Pixel ID
+      var PIXEL_ID = "3007658192914696";
+      var PIXEL_NAV_DELAY_MS = 300;
+      var TIME_ZONE = "America/New_York";
+      var START_MIN = 11 * 60;
+      var END_MIN = 14 * 60;
+      var ORDER_URL = "https://cash.app/order/$eatatbeacon";
+
+      // Keyed by JS weekday (0 = Sunday). Set orderUrl per day to deep-link a specific item.
+      var LUNCHES = {
+        3: {
+          key: "wednesday",
+          name: "Wednesday",
+          items: ["Large Ham Italian", "Small plain chips", "Bottled water or canned soda"],
+          alt: "Wednesday $10 lunch: large ham Italian, small plain chips and a canned soda",
+          orderUrl: ""
+        },
+        4: {
+          key: "thursday",
+          name: "Thursday",
+          items: ["2 pizza slices", "Small fry", "Bottled water or canned soda"],
+          alt: "Thursday $10 lunch: two cheese pizza slices, small fry and a canned soda",
+          orderUrl: ""
+        },
+        5: {
+          key: "friday",
+          name: "Friday",
+          items: ["1 slice of pizza", "Small chicken nuggets", "Small fry", "Bottled water or canned soda"],
+          alt: "Friday $10 lunch: pizza slice, small chicken nuggets, small fry and a canned soda",
+          orderUrl: ""
+        },
+        6: {
+          key: "saturday",
+          name: "Saturday",
+          items: ['Small (10") 1-topping pizza', "Small plain chips", "Bottled water or canned soda"],
+          alt: "Saturday $10 lunch: small one-topping pizza, small plain chips and a canned soda",
+          orderUrl: ""
+        },
+        0: {
+          key: "sunday",
+          name: "Sunday",
+          items: ['Medium (12") 1-topping pizza', "2 drinks (bottled water or canned soda)"],
+          alt: "Sunday $10 lunch: medium one-topping pepperoni pizza and two canned sodas",
+          orderUrl: ""
+        }
+      };
+
+      var WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+      function easternNow() {
+        var parts = {};
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: TIME_ZONE,
+          weekday: "short",
+          hour: "numeric",
+          minute: "numeric",
+          hourCycle: "h23"
+        }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+        return { day: WEEKDAYS[parts.weekday], minutes: (Number(parts.hour) % 24) * 60 + Number(parts.minute) };
+      }
+
+      function pickSpotlight(now) {
+        var today = LUNCHES[now.day];
+        if (today && now.minutes < START_MIN) return { day: now.day, state: "soon" };
+        if (today && now.minutes < END_MIN) return { day: now.day, state: "live" };
+        for (var i = 1; i <= 7; i++) {
+          var d = (now.day + i) % 7;
+          if (LUNCHES[d]) return { day: d, state: "next", tomorrow: i === 1 };
+        }
+      }
+
+      var current = null;
+
+      function render() {
+        var pick = pickSpotlight(easternNow());
+        var lunch = LUNCHES[pick.day];
+        current = lunch;
+
+        var status, title, when, badge;
+        if (pick.state === "live") {
+          status = "Live now";
+          title = "Today's $10 Lunch";
+          when = lunch.name + " · Available now until 2:00 PM";
+          badge = "Live now";
+        } else if (pick.state === "soon") {
+          status = "Today";
+          title = "Today's $10 Lunch";
+          when = "Starts today at 11:00 AM (11 AM–2 PM)";
+          badge = "Today";
+        } else {
+          status = "Next $10 Lunch";
+          title = lunch.name + "'s $10 Lunch";
+          when = "Next up: " + (pick.tomorrow ? "Tomorrow, " : "") + lunch.name + ", 11 AM–2 PM";
+          badge = "Next up";
+        }
+
+        var statusEl = document.getElementById("spot-status");
+        statusEl.textContent = status;
+        statusEl.setAttribute("data-state", pick.state);
+        document.getElementById("spot-day").textContent = title;
+        document.getElementById("spot-when").textContent = when;
+
+        var list = document.getElementById("spot-items");
+        list.innerHTML = "";
+        lunch.items.forEach(function (item) {
+          var li = document.createElement("li");
+          li.textContent = item;
+          list.appendChild(li);
+        });
+
+        var k = lunch.key;
+        var img = document.getElementById("spot-img");
+        if (img.getAttribute("data-key") !== k) {
+          document.getElementById("spot-webp").srcset =
+            "assets/" + k + "-480.webp 480w, assets/" + k + "-800.webp 800w, assets/" + k + "-1200.webp 1200w";
+          img.srcset = "assets/" + k + "-480.jpg 480w, assets/" + k + "-800.jpg 800w, assets/" + k + "-1200.jpg 1200w";
+          img.src = "assets/" + k + "-800.jpg";
+          img.alt = lunch.alt;
+          img.setAttribute("data-key", k);
+        }
+
+        var href = lunch.orderUrl || ORDER_URL;
+        Array.prototype.forEach.call(document.querySelectorAll(".js-order"), function (a) {
+          a.setAttribute("href", href);
+        });
+
+        Array.prototype.forEach.call(document.querySelectorAll(".day"), function (el) {
+          var active = el.getAttribute("data-day") === k;
+          el.classList.toggle("is-active", active);
+          el.setAttribute("data-state", active ? pick.state : "");
+          el.querySelector(".badge").textContent = active ? badge : "";
+        });
+      }
+
+      render();
+      setInterval(render, 60 * 1000);
+
+      if (PIXEL_ID) {
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = !0;
+          n.version = "2.0";
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", PIXEL_ID);
+        fbq("track", "PageView");
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll(".js-order"), function (cta) {
+        cta.addEventListener("click", function (e) {
+          if (e.defaultPrevented) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+          if (!PIXEL_ID || typeof fbq !== "function") return;
+
+          e.preventDefault();
+          var dest = cta.href;
+          var went = false;
+          function go() {
+            if (went) return;
+            went = true;
+            window.location.href = dest;
+          }
+          fbq("track", "InitiateCheckout", {
+            value: 10.0,
+            currency: "USD",
+            content_name: "$10 Lunch — " + current.name
+          });
+          setTimeout(go, PIXEL_NAV_DELAY_MS);
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll(".js-call"), function (a) {
+        a.addEventListener("click", function () {
+          if (typeof fbq === "function") fbq("track", "Contact");
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".js-directions"), function (a) {
+        a.addEventListener("click", function () {
+          if (typeof fbq === "function") fbq("track", "FindLocation");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
