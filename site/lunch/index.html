@@ -264,6 +264,11 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
+    .day-link { text-decoration: none; }
+    .day-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 4px; }
+    .day:hover { border-color: var(--rule); }
+    .day-link:focus-visible { outline: none; }
+    .day-link:focus-visible::after { outline: 2px solid #fff; outline-offset: 3px; }
     .day.is-active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
     .day.is-active .badge { display: inline-block; }
     .day.is-active[data-state="live"] .badge { background: var(--live); }
@@ -369,7 +374,7 @@
             <li>Small plain chips</li>
             <li>Bottled water or canned soda</li>
           </ul>
-          <a class="cta js-order" href="https://cash.app/order/$eatatbeacon">Order Online — $10</a>
+          <a class="cta js-order" href="https://cash.app/$eatatbeacon/item/CALI_CAESGElFU05UWFNKTjRaU0pTSkpOWEdGNEZYTBgB">Order Online — $10</a>
           <div class="secondary">
             <a class="btn-ghost js-call" href="tel:+12076556432">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -396,7 +401,7 @@
             </picture>
             <div class="day-text">
               <span class="badge"></span>
-              <div class="day-head"><h3>Wednesday</h3><span class="price">$10</span></div>
+              <div class="day-head"><h3><a class="day-link js-order" data-day="3" href="https://cash.app/$eatatbeacon/item/CALI_CAESGElFU05UWFNKTjRaU0pTSkpOWEdGNEZYTBgB" aria-label="Order Wednesday's $10 Lunch on Cash App">Wednesday</a></h3><span class="price">$10</span></div>
               <p>Large Ham Italian, small plain chips &amp; bottled water or canned soda</p>
             </div>
           </li>
@@ -407,7 +412,7 @@
             </picture>
             <div class="day-text">
               <span class="badge"></span>
-              <div class="day-head"><h3>Thursday</h3><span class="price">$10</span></div>
+              <div class="day-head"><h3><a class="day-link js-order" data-day="4" href="https://cash.app/$eatatbeacon/item/CALI_CAESGDZXT1I2NllRT0hJRjVYM0xMU0lQU1pFRxgB" aria-label="Order Thursday's $10 Lunch on Cash App">Thursday</a></h3><span class="price">$10</span></div>
               <p>2 pizza slices, small fry &amp; bottled water or canned soda</p>
             </div>
           </li>
@@ -418,7 +423,7 @@
             </picture>
             <div class="day-text">
               <span class="badge"></span>
-              <div class="day-head"><h3>Friday</h3><span class="price">$10</span></div>
+              <div class="day-head"><h3><a class="day-link js-order" data-day="5" href="https://cash.app/$eatatbeacon/item/CALI_CAESGDNZNE5FTk81VzVIQlFNWkVSVEZZUkJRUBgB" aria-label="Order Friday's $10 Lunch on Cash App">Friday</a></h3><span class="price">$10</span></div>
               <p>1 pizza slice, small chicken nuggets, small fry &amp; bottled water or canned soda</p>
             </div>
           </li>
@@ -429,7 +434,7 @@
             </picture>
             <div class="day-text">
               <span class="badge"></span>
-              <div class="day-head"><h3>Saturday</h3><span class="price">$10</span></div>
+              <div class="day-head"><h3><a class="day-link js-order" data-day="6" href="https://cash.app/$eatatbeacon/item/CALI_CAESGDZHR05ZUFFRTlVNQUNBNlVDVVpONDdXWhgB" aria-label="Order Saturday's $10 Lunch on Cash App">Saturday</a></h3><span class="price">$10</span></div>
               <p>Small (10") 1-topping pizza, small plain chips &amp; bottled water or canned soda</p>
             </div>
           </li>
@@ -440,7 +445,7 @@
             </picture>
             <div class="day-text">
               <span class="badge"></span>
-              <div class="day-head"><h3>Sunday</h3><span class="price">$10</span></div>
+              <div class="day-head"><h3><a class="day-link js-order" data-day="0" href="https://cash.app/$eatatbeacon/item/CALI_CAESGFBQQ0gzRDNISTRQR0VXRkVMWkhRS1ZEQRgB" aria-label="Order Sunday's $10 Lunch on Cash App">Sunday</a></h3><span class="price">$10</span></div>
               <p>Medium (12") 1-topping pizza &amp; 2 drinks (bottled water or canned soda)</p>
             </div>
           </li>
@@ -449,7 +454,7 @@
 
       <section class="closing">
         <p><strong>$10 Lunch runs 11 AM–2 PM, Wednesday through Sunday.</strong><br />Order ahead online or call to have it ready when you arrive.</p>
-        <a class="cta js-order" href="https://cash.app/order/$eatatbeacon">Order Online — $10</a>
+        <a class="cta js-order" href="https://cash.app/$eatatbeacon/item/CALI_CAESGElFU05UWFNKTjRaU0pTSkpOWEdGNEZYTBgB">Order Online — $10</a>
       </section>
     </main>
 
@@ -477,35 +482,35 @@
           name: "Wednesday",
           items: ["Large Ham Italian", "Small plain chips", "Bottled water or canned soda"],
           alt: "Wednesday $10 lunch: large ham Italian, small plain chips and a canned soda",
-          orderUrl: ""
+          orderUrl: "https://cash.app/$eatatbeacon/item/CALI_CAESGElFU05UWFNKTjRaU0pTSkpOWEdGNEZYTBgB"
         },
         4: {
           key: "thursday",
           name: "Thursday",
           items: ["2 pizza slices", "Small fry", "Bottled water or canned soda"],
           alt: "Thursday $10 lunch: two cheese pizza slices, small fry and a canned soda",
-          orderUrl: ""
+          orderUrl: "https://cash.app/$eatatbeacon/item/CALI_CAESGDZXT1I2NllRT0hJRjVYM0xMU0lQU1pFRxgB"
         },
         5: {
           key: "friday",
           name: "Friday",
           items: ["1 slice of pizza", "Small chicken nuggets", "Small fry", "Bottled water or canned soda"],
           alt: "Friday $10 lunch: pizza slice, small chicken nuggets, small fry and a canned soda",
-          orderUrl: ""
+          orderUrl: "https://cash.app/$eatatbeacon/item/CALI_CAESGDNZNE5FTk81VzVIQlFNWkVSVEZZUkJRUBgB"
         },
         6: {
           key: "saturday",
           name: "Saturday",
           items: ['Small (10") 1-topping pizza', "Small plain chips", "Bottled water or canned soda"],
           alt: "Saturday $10 lunch: small one-topping pizza, small plain chips and a canned soda",
-          orderUrl: ""
+          orderUrl: "https://cash.app/$eatatbeacon/item/CALI_CAESGDZHR05ZUFFRTlVNQUNBNlVDVVpONDdXWhgB"
         },
         0: {
           key: "sunday",
           name: "Sunday",
           items: ['Medium (12") 1-topping pizza', "2 drinks (bottled water or canned soda)"],
           alt: "Sunday $10 lunch: medium one-topping pepperoni pizza and two canned sodas",
-          orderUrl: ""
+          orderUrl: "https://cash.app/$eatatbeacon/item/CALI_CAESGFBQQ0gzRDNISTRQR0VXRkVMWkhRS1ZEQRgB"
         }
       };
 
@@ -584,7 +589,7 @@
         }
 
         var href = lunch.orderUrl || ORDER_URL;
-        Array.prototype.forEach.call(document.querySelectorAll(".js-order"), function (a) {
+        Array.prototype.forEach.call(document.querySelectorAll(".cta.js-order"), function (a) {
           a.setAttribute("href", href);
         });
 
@@ -628,6 +633,8 @@
 
           e.preventDefault();
           var dest = cta.href;
+          var day = cta.getAttribute("data-day");
+          var lunch = day ? LUNCHES[day] : current;
           var went = false;
           function go() {
             if (went) return;
@@ -637,7 +644,7 @@
           fbq("track", "InitiateCheckout", {
             value: 10.0,
             currency: "USD",
-            content_name: "$10 Lunch — " + current.name
+            content_name: "$10 Lunch — " + lunch.name
           });
           setTimeout(go, PIXEL_NAV_DELAY_MS);
         });
