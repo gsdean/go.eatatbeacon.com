@@ -105,7 +105,8 @@ for (const slug of subdirs) {
   }
 
   for (const ref of assetRefs) {
-    const fullAsset = path.join(pageDir, ref);
+    const fileRef = ref.split("?")[0].split("#")[0];
+    const fullAsset = path.join(pageDir, fileRef);
     if (!fs.existsSync(fullAsset)) {
       fail(`site/${slug}/index.html references missing asset: ${ref}`);
     }
